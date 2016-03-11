@@ -32,10 +32,18 @@ Please consider our [coding guidelines](http://ti.tuwien.ac.at/rts/teaching/cour
 
 ## Under construction
 
-* [[Checkliste]]
 * [[Useful Links]]
 
 ## Communication
 
 * [osue@informatik-forum](http://www.informatik-forum.at/forumdisplay.php?141-Betriebssysteme-UE)
 * irc: #sysprog@irc.[opentu.net](http://opentu.net) ([browser-client](http://widget.mibbit.com/?server=irc.machts.net&channel=%23sysprog))
+
+## Credits
+
+* Bernhard Frömel
+* Ondrej Hošek
+* Daniel Prokesch
+* Fabjan Sukalia
+
+and thanks to all former tutors and teaching assistants for additions, corrections and suggestions on this wiki.
