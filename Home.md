@@ -12,7 +12,7 @@ Please consider our [coding guidelines](http://ti.tuwien.ac.at/rts/teaching/cour
 
 * [[OSUE-Einführungstutorial]] (the lab basics, in German)
 * [[Doxygen Primer]]
-* [[make/Makefile Tutorial]]
+* [[Makefile Tutorial]]
 * [[sockets]]
 * [[fork/exec and unnamed pipes]]
 * [[shared resources and synchronization]]
