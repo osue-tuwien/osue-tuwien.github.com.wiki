@@ -2,8 +2,8 @@
 
 ## Tests und Übungsbeispiele
 
-* [[Hints für den ersten Test|osuetest1hints]]
-* [[Hints für den zweiten Test|osuetest2hints]]
+* [[Hints für den ersten Test]]
+* [[Hints für den zweiten Test]]
 
 (All) [exercises](https://github.com/osue-tuwien/exercises) are located here on GitHub. 
 Please consider our [coding guidelines](http://ti.tuwien.ac.at/rts/teaching/courses/osue/richtlinien).
