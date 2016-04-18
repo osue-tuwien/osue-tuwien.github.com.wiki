@@ -347,4 +347,4 @@ Nachfolgend einige nützliche Tipps zum Bestreiten der Betriebssysteme-Übung:
 * Werfen Sie öfters einen Blick auf die [LVA-Homepage](http://ti.tuwien.ac.at/rts/teaching/courses/osue/), insbesondere den Abschnitt _Aktuelles_!
 * Nutzen Sie das Betreuungsangebot. Annähernd jede Woche sind zu [bestimmten Uhrzeiten](http://ti.tuwien.ac.at/rts/teaching/courses/osue/laborteil#Betreute) Tutoren im Labor anwesend, die Ihnen beim Lösen der Übungen und Verstehen des Stoffs behilflich sein können.
 * Beachten Sie vor der Abgabe eines Übungsbeispiels die [Richtlinien](http://ti.tuwien.ac.at/rts/teaching/courses/osue/richtlinien). Sie können sich damit manch einen Punkteabzug ersparen.
-* Zwei Wochen vor dem ersten Test wird es möglich sein, im Labor einen Probetest durchzuführen, um die Umgebung kennen zu lernen. (Im Gegensatz zum richtigen Test wird jedoch nicht der Netzwerk-/Internetzugriff gesperrt.)
+* Ein [Übungstest](http://ti.tuwien.ac.at/cps/teaching/courses/osue/downloads) steht auf der OSUE-Website zur Verfügung.
