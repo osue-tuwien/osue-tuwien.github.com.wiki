@@ -1,7 +1,5 @@
 # Welcome to the OSUE wiki!
 
-* [[FAQ]]
-
 ## Exams
 
 * [[Hints für den ersten Test]]
@@ -10,7 +8,7 @@
 ## Exercises
 
 (All) [exercises](https://github.com/osue-tuwien/exercises) are located here on GitHub. 
-Please consider our [coding guidelines](http://ti.tuwien.ac.at/rts/teaching/courses/osue/richtlinien).
+Please consider our coding guidelines published in the TUWEL course.
 
 * Task 1B: [[dicerace]]
 * Task 1B: [[mastermind]]
