@@ -39,7 +39,7 @@ Das Programm wird nun in einer Datei namens <tt>cexample.c</tt> abgespeichert.
 
 Der entsprechende Compiler-Aufruf sieht wie folgt aus:
 
-`gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -o cexample cexample.c`
+`gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c`
 
 Diese lange Wurst besteht aus folgenden Zutaten:
 
@@ -47,7 +47,7 @@ Diese lange Wurst besteht aus folgenden Zutaten:
 *   <tt>-std=c99</tt>: verwende den C99-Standard und keinen anderen (C90, C11, K&R C, usw.)
 *   <tt>-pedantic</tt>: nimm den angegebenen Standard sehr ernst; gib eine Warnung aus, falls vom Standard nicht vorgesehene Features verwendet werden
 *   <tt>-Wall</tt>: aktiviere alle sinnvollen Warnungen
-*   <tt>-D_XOPEN_SOURCE=500 -D_BSD_SOURCE</tt>: leider versteckt <tt>-std=c99</tt> einige Funktionen, die für die Entwicklung unter Unix ganz nützlich sind; diese werden von diesen Parametern wieder aktiviert
+*   <tt>-D_DEFAULT_SOURCE</tt>: aktiviert POSIX 2008 (leider versteckt <tt>-std=c99</tt> einige Funktionen, die für die Entwicklung unter Unix ganz nützlich sind; diese werden von diesen Parametern wieder aktiviert; siehe auch `man 7 feature_test_macros` oder [glibc Feature-Test-Macros](https://www.gnu.org/software/libc/manual/html_node/Feature-Test-Macros.html))
 *   <tt>-o cexample</tt>: die Datei, in die das kompilierte Programm gespeichert wird (hier <tt>cexample</tt>)
 *   <tt>cexample.c</tt>: die Quelldateien des Programms
 
@@ -134,7 +134,7 @@ Die minimale Makefile für <tt>cexample</tt> sieht wie folgt aus:
 
 <pre>
 cexample: cexample.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -o cexample cexample.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c
 </pre>
 
 Ein einfacher Aufruf von <tt>make</tt> reicht, und das Programm wird kompiliert. (Falls die Datei _cexample_ neuer ist als die Datei _cexample.c_, macht <tt>make</tt> jedoch nichts, damit keine Zeit grundlos verbraten wird.)
@@ -147,7 +147,7 @@ Wenn kein Argument an <tt>make</tt> übergeben wird, wird einfach das erste Ziel
 all: cexample
 
 cexample: cexample.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -o cexample cexample.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c
 
 clean:
     rm -f cexample
@@ -165,10 +165,10 @@ Eine Makefile nach üblichem Schema würde wie folgt aussehen:
 all: client server
 
 client: client.c common.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -o client client.c common.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o client client.c common.c
 
 server: server.c common.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -o server server.c common.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o server server.c common.c
 
 clean:
     rm -f client server
@@ -184,8 +184,8 @@ Um dieser Situation etwas entgegenzuwirken, ermöglichten die C-Entwickler eine 
 Eigentlich ist genau das bereits früher passiert, aber <tt>gcc</tt> hatte sich darum gekümmert, dieses Detail weg zu abstrahieren. Die expliziten Aufrufe des Compilers und des Linkers sehen wie folgt aus:
 
 <pre>
-gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o server.o server.c
-gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o common.o common.c
+gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o server.o server.c
+gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o common.o common.c
 gcc -o server server.o common.o
 </pre>
 
@@ -203,13 +203,13 @@ server: server.o common.o
     gcc -o server server.o common.o
 
 client.o: client.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o client.o client.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o client.o client.c
 
 common.o: common.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o common.o common.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o common.o common.c
 
 server.o: server.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o server.o server.c
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o server.o server.c
 
 clean:
     rm -f client server
@@ -220,7 +220,7 @@ Der Anblick dieser Makefile ist grauenvoll. Auch hier ist Copy-Paste unerwünsch
 
 <pre>
 %.o: %.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o $@ $^
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o $@ $^
 </pre>
 
 Diese Regel trifft nun auf alle Objektdateien zu, für die eine gleich benannte Quellendatei existiert (oder durch eine andere Regel erstellt werden kann) und für die es keine explizite Regel gibt. Der Platzhalter <tt>$@</tt> steht für _alle Ziele_, der Platzhalter <tt>$^</tt> für _alle Quellen_ (wie sie oben im Regelkopf angeführt sind). Die $-Platzhalter lassen sich auch in „normalen“ Regeln anführen; unsere Makefile sieht jetzt also wie folgt aus:
@@ -235,7 +235,7 @@ server: server.o common.o
     gcc -o $@ $^
 
 %.o: %.c
-    gcc -std=c99 -pedantic -Wall -D_XOPEN_SOURCE=500 -D_BSD_SOURCE -c -o $@ $^
+    gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o $@ $^
 
 clean:
     rm -f client server
