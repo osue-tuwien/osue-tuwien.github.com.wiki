@@ -21,7 +21,6 @@ Please consider our coding guidelines published in the TUWEL course.
 * [[Makefile Tutorial]]
 * [[sockets]]
 * [[fork/exec and unnamed pipes]]
-* [[shared resources and synchronization]]
 * [[gdb]] - debugging C programs
 * [[strace]] - tracing system calls
 * [[Valgrind]] or [[AddressSanitizer]] - diagnosing memory management problems
