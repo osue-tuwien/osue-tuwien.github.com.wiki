@@ -1,5 +1,7 @@
 # Welcome to the OSUE wiki!
 
+*This wiki is not maintained any more!*
+
 ## Exams
 
 * [[Hints für den ersten Test]]
