@@ -11,21 +11,21 @@ It is useful for diagnosing segmentation faults, memory corruption bugs, double 
 
 The command line of <tt>valgrind</tt> has the following structure:
 
-<pre>
+```plain
 valgrind VALGRINDOPTIONS PROGRAMNAME PROGRAMARG1 PROGRAMARG2...
-</pre>
+```
 
 The simplest usage is
 
-<pre>
+```sh
 valgrind ./fencepost
-</pre>
+```
 
 To also trace where still-allocated or leaked memory was originally allocated, use the <tt>--leak-check=full</tt> option:
 
-<pre>
+```sh
 valgrind --leak-check=full ./leaker
-</pre>
+```
 
 ## Example outputs
 
@@ -33,7 +33,7 @@ valgrind --leak-check=full ./leaker
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -53,7 +53,7 @@ int main(void)
 
 **The output:**
 
-```
+```plain
 ==23049== Memcheck, a memory error detector
 ==23049== Copyright (C) 2002-2012, and GNU GPL'd, by Julian Seward et al.
 ==23049== Using Valgrind-3.8.1 and LibVEX; rerun with -h for copyright info
@@ -76,7 +76,7 @@ int main(void)
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -98,7 +98,7 @@ int main(void)
 
 **The output** (filtered to contain relevant information only):
 
-```
+```plain
 ==23077== Command: ./fencepost
 ==23077== 
 ==23077== Invalid write of size 1
@@ -119,7 +119,7 @@ This tells us that on line 10 of <tt>fencepost.c</tt>, an invalid write has been
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -139,7 +139,7 @@ int main(void)
 
 **The output** (filtered):
 
-```
+```plain
 ==23179== Command: ./fencepost
 ==23179== 
 ==23179== 
