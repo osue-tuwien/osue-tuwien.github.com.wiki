@@ -24,12 +24,12 @@ Das Kennwort kann im Terminal mit Hilfe des Programms <tt>passwd</tt> geändert 
 
 Ein minimales C-Programm sieht wie folgt aus:
 
-<pre>
+```c
 int main(void)
 {
     return 0;
 }
-</pre>
+```
 
 Die Funktion <tt>main</tt> hat eine Sonderstellung: sie wird im Programm als erste aufgerufen. Sie gibt eine Ganzzahl (<tt>int</tt>) zurück und nimmt zumindest in diesem Beispiel keine Argumente entgegen. (Aus historischen Gründen würden leere Parameter-Klammern bedeuten, dass die Funktion „irgendwas“ entgegen nimmt; das <tt>void</tt> ist notwendig, um zu unterstreichen, dass sie gar keine Parameter akzeptiert.) Der Rückgabewert ist 0, wenn das Programm erfolgreich ausgeführt wurde, und ein anderer Wert, falls ein Fehler auftrat (nach dem für Unix typischen Motto _ein Programm kann nur auf eine Art und Weise erfolgreich sein, aber auf abertausende Arten von Problemen stoßen_).
 
@@ -39,7 +39,9 @@ Das Programm wird nun in einer Datei namens <tt>cexample.c</tt> abgespeichert.
 
 Der entsprechende Compiler-Aufruf sieht wie folgt aus:
 
-`gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c`
+```sh
+gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c
+```
 
 Diese lange Wurst besteht aus folgenden Zutaten:
 
@@ -61,7 +63,7 @@ Danach kann das Programm mit <tt>./cexample</tt> ausgeführt werden – es gibt 
 
 Erweitern wir das Programm nun um eine textuelle Ausgabe.
 
-<pre>
+```c
 int main(void)
 {
     printf("Hello, world!\n");
@@ -87,7 +89,7 @@ Wir versuchen also, die <tt>printf</tt>-Manpage mit dem Befehl <tt>man printf</t
 
 <tt>man 2 printf</tt> findet nichts, also versuchen wir <tt>man 3 printf</tt> und kommen zur erwünschten Manpage. Oben steht <tt>#include <stdio.h></tt>; wir müssen also unseren Quellcode wie folgt anpassen:
 
-<pre>
+```c
 #include <stdio.h>
 
 int main(void)
@@ -95,7 +97,7 @@ int main(void)
     printf("Hello, world!\n");
     return 0;
 }
-</pre>
+```
 
 Der Betrachter der Manpages ist <tt>less</tt> und unterstützt folgende Kommandos:
 
@@ -115,7 +117,7 @@ Natürlich nervt es, jedes Mal den ellenlangen Compileraufruf eingeben zu müsse
 
 Eine Makefile sieht im Allgemeinen wie folgt aus:
 
-<pre>
+```make
 variable1=wert1
 variable2=wert2
 
@@ -128,14 +130,14 @@ ziel1: quelle1 quelle2 quelle3
 ziel2: quelle1 quelle4 quelle5
     befehl1
     befehl2
-</pre>
+```
 
 Die minimale Makefile für <tt>cexample</tt> sieht wie folgt aus:
 
-<pre>
+```make
 cexample: cexample.c
     gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -o cexample cexample.c
-</pre>
+```
 
 Ein einfacher Aufruf von <tt>make</tt> reicht, und das Programm wird kompiliert. (Falls die Datei _cexample_ neuer ist als die Datei _cexample.c_, macht <tt>make</tt> jedoch nichts, damit keine Zeit grundlos verbraten wird.)
 
@@ -143,7 +145,7 @@ Eine „gute“ Makefile stellt konventionell zumindest zwei (virtuelle) Ziele z
 
 Wenn kein Argument an <tt>make</tt> übergeben wird, wird einfach das erste Ziel in der Makefile abgearbeitet. Es ist demnach empfohlen, _all_ als erstes Ziel anzuführen. Eine entsprechend erweiterte Makefile sieht wie folgt aus:
 
-<pre>
+```make
 all: cexample
 
 cexample: cexample.c
@@ -151,7 +153,7 @@ cexample: cexample.c
 
 clean:
     rm -f cexample
-</pre>
+```
 
 (Das <tt>-f</tt> (_force_) im <tt>rm</tt>-Aufruf sorgt dafür, dass <tt>rm</tt> auch dann erfolgreich beendet wird, wenn die Datei, oder eine der Dateien, nicht (mehr) existiert.)
 
@@ -161,7 +163,7 @@ Stellen wir uns nun ein Projekt vor, das aus drei Quelldateien besteht: _common.
 
 Eine Makefile nach üblichem Schema würde wie folgt aussehen:
 
-<pre>
+```make
 all: client server
 
 client: client.c common.c
@@ -172,7 +174,7 @@ server: server.c common.c
 
 clean:
     rm -f client server
-</pre>
+```
 
 Dies ist etwas ineffizient. Bereits ein einfaches <tt>#include <stdio.h></tt> bewirkt, dass der Text, den der Compiler „durchlesen und verstehen“ muss, um etwa 500 Zeilen länger wird. Wenn wir nun die Datei <tt>common.c</tt> zweimal kompilieren, geht damit viel Zeit verloren; außerdem wird sie jedes mal mitkompiliert, wenn sich die <tt>client.c</tt> oder die <tt>server.c</tt> ändern.
 
@@ -183,17 +185,17 @@ Um dieser Situation etwas entgegenzuwirken, ermöglichten die C-Entwickler eine 
 
 Eigentlich ist genau das bereits früher passiert, aber <tt>gcc</tt> hatte sich darum gekümmert, dieses Detail weg zu abstrahieren. Die expliziten Aufrufe des Compilers und des Linkers sehen wie folgt aus:
 
-<pre>
+```sh
 gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o server.o server.c
 gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o common.o common.c
 gcc -o server server.o common.o
-</pre>
+```
 
 In den ersten zwei Zeilen ist der (subtile) Unterschied das Flag **-c**, welches _kompilieren aber nicht linken_ heißt. Damit ist es vor allem nunmehr nötig, die Datei _common.c_ nur einmal zu kompilieren und dann einfach in die zwei Binaries einzubinden.
 
 Eine entsprechend angepasste Makefile sieht wie folgt aus:
 
-<pre>
+```make
 all: client server
 
 client: client.o common.o
@@ -214,18 +216,18 @@ server.o: server.c
 clean:
     rm -f client server
     rm -f client.o server.o common.o
-</pre>
+```
 
 Der Anblick dieser Makefile ist grauenvoll. Auch hier ist Copy-Paste unerwünscht, und zum Glück gibt es auch hier Abhilfe. So lässt sich eigentlich sagen, dass jede Objektdatei von einer gleich benannten Quellendatei abhängt, und die Umwandlung geschieht, den Dateinamen ausgenommen, nach dem selben Schema. <tt>make</tt> bietet hierzu sinnvolle Platzhalter:
 
-<pre>
+```make
 %.o: %.c
     gcc -std=c99 -pedantic -Wall -D_DEFAULT_SOURCE -c -o $@ $^
-</pre>
+```
 
 Diese Regel trifft nun auf alle Objektdateien zu, für die eine gleich benannte Quellendatei existiert (oder durch eine andere Regel erstellt werden kann) und für die es keine explizite Regel gibt. Der Platzhalter <tt>$@</tt> steht für _alle Ziele_, der Platzhalter <tt>$^</tt> für _alle Quellen_ (wie sie oben im Regelkopf angeführt sind). Die $-Platzhalter lassen sich auch in „normalen“ Regeln anführen; unsere Makefile sieht jetzt also wie folgt aus:
 
-<pre>
+```make
 all: client server
 
 client: client.o common.o
@@ -240,7 +242,7 @@ server: server.o common.o
 clean:
     rm -f client server
     rm -f client.o server.o common.o
-</pre>
+```
 
 ## Doxygen
 
@@ -258,7 +260,7 @@ Natürlich können auch andere Änderungen vorgenommen werden; diese sprengen je
 
 Auch das Format der Kommentare mutet eine Verwandtschaft mit Javadoc an: mehrzeilige C-Kommentare mit zwei statt einem Sternchen am Anfang.
 
-<pre>
+```c
 #include <stdio.h>
 
 /*
@@ -277,13 +279,13 @@ int main(int argc, char **argv)
     printf("Hello, world!\n");
     return 0;
 }
-</pre>
+```
 
 Wenn wir nun <tt>doxygen</tt> ausführen, erstellt es zwei Unterordner: <tt>html</tt> und <tt>latex</tt>. Ersterer enthält <abbr title="HyperText Markup Language">HTML</abbr>-Dateien, die im Webbrowser betrachtet werden können; letzterer [LaTeX](http://en.wikipedia.org/wiki/LaTeX)-Quelldateien. Wenn wir nun im <tt>html</tt>-Unterordner die Datei <tt>index.html</tt> öffnen, sehen wir... nichts.
 
 Doxygen verarbeitet eine Datei nur, wenn sie am Anfang ein Kommentar mit dem <tt>@file</tt>-Tag enthält. Wenn unsere Quellendatei also <tt>cexample.c</tt> heißt, müssen wir sie wie folgt erweitern:
 
-<pre>
+```c
 /**
  * @file cexample.c
  */
@@ -306,11 +308,11 @@ int main(int argc, char **argv)
     printf("Hello, world!\n");
     return 0;
 }
-</pre>
+```
 
 Und wenn wir schon dabei sind, können wir auch Autor und Datum hinzufügen. (Wenn wir unseren Code in einem <abbr title="Software Configuration Management">SCM</abbr>-System speichern, ist das in vielen Fällen nicht unbedingt sinnvoll, aber da die _Betriebssysteme_-Abgaben nicht über ein SCM stattfinden, machen wir es an dieser Stelle.)
 
-<pre>
+```c
 /**
  * @file cexample.c
  * @author Ondřej Hošek (0925631) <ondrej.hosek@tuwien.ac.at>
@@ -335,7 +337,7 @@ int main(int argc, char **argv)
     printf("Hello, world!\n");
     return 0;
 }
-</pre>
+```
 
 Beim nächsten Ausführen von Doxygen sehen wir zwar wieder eine leere Seite, doch nun ist oben eine Registerkarte _Files_ dazugekommen, wo wir dann auch zwischen den einzelnen Quellcode-Dateien wählen und ihre Dokumentation betrachten können.
 
