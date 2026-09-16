@@ -69,15 +69,15 @@ int main(void)
     printf("Hello, world!\n");
     return 0;
 }
-</pre>
+```
 
 Die Funktion <tt>printf</tt> erlaubt eine formatierte Ausgabe, kann aber auch für das einfache Ausgeben von Strings verwendet werden. Jedoch gibt der Compiler nun folgende Warnung aus:
 
-<pre>
+```plain
 cexample.c: In function ‘main’:
 cexample.c:3: warning: implicit declaration of function ‘printf’
 cexample.c:3: warning: incompatible implicit declaration of built-in function ‘printf’
-</pre>
+```
 
 Vor allem die dritte Zeile mutet an, dass der Compiler die Funktion kennt, wir aber noch eine entsprechende Header-Datei einbinden müssen. Nur wo finden wir diese Information?
 
