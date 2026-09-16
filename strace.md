@@ -4,39 +4,39 @@
 
 The command line of <tt>strace</tt> has the following structure:
 
-<pre>
+```plain
 strace STRACEOPTIONS PROGRAMNAME PROGRAMARG1 PROGRAMARG2...
-</pre>
+```
 
 The simplest usage, which logs all system calls to <tt>stderr</tt>, is:
 
-<pre>
+```sh
 strace ./forksort
-</pre>
+```
 
 To log only specific system calls, use the <tt>-e</tt> option:
 
-<pre>
+```sh
 strace -e open,close,read,write,fork,execve ./forksort
-</pre>
+```
 
 To write the log into a file, use the <tt>-o</tt> option:
 
-<pre>
+```sh
 strace -o f__ks__t.txt ./forksort
-</pre>
+```
 
 To also log the system calls of programs that have forked off the one launched, use <tt>-f</tt>:
 
-<pre>
+```sh
 strace -f ./forksort
-</pre>
+```
 
 ## Example output
 
 The server program code is as follows:
 
-<pre>
+```c
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -127,11 +127,11 @@ int main(int argc, char **argv)
 
     return 0;
 }
-</pre>
+```
 
 After a client connection, the output looks like this:
 
-<pre>
+```plain
 execve("./dumbsock", ["./dumbsock"], [/* 54 vars */]) = 0
 brk(0)                                  = 0x6ac000
 access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
@@ -162,19 +162,19 @@ sendto(4, "LOLGTFO", 7, 0, NULL, 0)     = 7
 close(4)                                = 0
 close(3)                                = 0
 exit_group(0)                           = ?
-</pre>
+```
 
 The interesting output only starts at the <tt>socket</tt> call, whereupon it documents which system calls were made by the program. As we can see, **<tt>send</tt> is only a wrapper function for the <tt>sendto</tt> system call**.
 
 Of course, a filtered output might be a bit easier to follow; launching
 
-<pre>
+```sh
 strace -o dumbsock.txt -e socket,bind,listen,accept,sendto,recvfrom,open,close ./dumbsock
-</pre>
+```
 
 will produce the following output in <tt>dumbsock.txt</tt>:
 
-<pre>
+```plain
 open("/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
 close(3)                                = 0
 open("/usr/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
@@ -187,4 +187,4 @@ sendto(4, "LOLGTFO", 7, 0, NULL, 0)     = 7
 close(4)                                = 0
 close(3)                                = 0
 +++ exited with 0 +++
-</pre>
+```
