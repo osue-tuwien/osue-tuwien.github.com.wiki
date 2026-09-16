@@ -18,7 +18,7 @@ AddressSanitizer is automatically active when you run your program and crashes i
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -42,7 +42,7 @@ When executed, the program outputs nothing since no invalid memory accesses were
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -64,7 +64,7 @@ int main(void)
 
 **The output**:
 
-```
+<pre>
 =================================================================
 <span style="color:red;font-weight:bold">==10007==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000eff5 at pc 0x0000004d8d55 bp 0x7ffd644d0cb0 sp 0x7ffd644d0ca8</span>
 <span style="color:blue;font-weight:bold">WRITE of size 1 at 0x60200000eff5 thread T0</span>
@@ -113,7 +113,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   Left alloca redzone:     <span style="color:blue;font-weight:bold">ca</span>
   Right alloca redzone:    <span style="color:blue;font-weight:bold">cb</span>
 ==10007==ABORTING
-```
+</pre>
 
 This tells us that on line 10 of <tt>fencepost.c</tt>, an invalid write has been performed. It is right beyond the end of a five-byte block (_0 bytes to the right of 5-byte region_) which has been allocated by malloc on line 6 of the same file.
 
@@ -127,7 +127,7 @@ Reports of invalid reads are almost identical.
 
 **The code:**
 
-```
+```c
 #include <stdlib.h>
 
 int main(void)
@@ -147,7 +147,7 @@ int main(void)
 
 **The output**:
 
-```
+<pre>
 =================================================================
 <span style="color:red;font-weight:bold">==10601==ERROR: LeakSanitizer: detected memory leaks</span>
 
@@ -157,6 +157,6 @@ int main(void)
     #2 0x7fc12d75f60f in __libc_start_main (/usr/lib/libc.so.6+0x2060f)
 
 SUMMARY: AddressSanitizer: 25 byte(s) leaked in 5 allocation(s).
-```
+</pre>
 
 As we can see, 25 bytes have not been deallocated before the program exited; they were allocated in five (not necessarily same-sized) blocks on line 9 of <tt>leak.c</tt>.
